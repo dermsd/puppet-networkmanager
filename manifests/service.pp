@@ -45,15 +45,15 @@ class networkmanager::service (
 
   String[1] $service_name = $networkmanager::service_name,
   String[1] $service_ensure = $networkmanager::service_ensure,
-  String[1] $service_enable = $networkmanager::service_enable,
+  Boolean   $service_enable = $networkmanager::service_enable,
 
   String[1] $service_wait_online_name = $networkmanager::service_wait_online_name,
   String[1] $service_wait_online_ensure = $networkmanager::service_wait_online_ensure,
-  String[1] $service_wait_online_enable = $networkmanager::service_wait_online_enable,
+  Boolean   $service_wait_online_enable = $networkmanager::service_wait_online_enable,
 
   String[1] $service_dispatcher_name = $networkmanager::service_dispatcher_name,
   String[1] $service_dispatcher_ensure = $networkmanager::service_dispatcher_ensure,
-  String[1] $service_dispatcher_enable = $networkmanager::service_dispatcher_enable,
+  Boolean   $service_dispatcher_enable = $networkmanager::service_dispatcher_enable,
 ) {
   if $manage_nm_service_wait_online {
     service { $service_wait_online_name:

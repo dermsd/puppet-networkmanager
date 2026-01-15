@@ -77,17 +77,45 @@ EOS
       desc:    'The IPv6 gateway address (e.g., "2001:db8::1").',
     },
 
+    autoconnect: {
+      type:      'Boolean',
+      desc:      'Whether or not the connection should be automatically connected by NetworkManager when the resources for the connection are available.',
+      default:   true,
+    },
+
     general_state: {
-      type:    'Enum[activated, unknown, down, connecting, connected, disconnecting]',
-      desc:    'The state of the connection (e.g., up, down).',
-      default: 'down',
+      type:      'Optional[String]',
+      desc:      'The state of the connection (e.g., up, down).',
+      behaviour: :read_only,
     },
 
     uuid: {
-      type:    'Optional[String]',
-      desc:    'The UUID of the connection (if applicable).',
+      type:      'Optional[String]',
+      desc:      'The UUID of the connection (if applicable).',
+      behaviour: :read_only,
     },
 
-    # ... weitere Attribute
+    define_only: {
+      type:      'Boolean',
+      desc:      'Define connection, but do not try to bring it online',
+      behaviour: :parameter,
+      default:   false,
+    },
+
+    migrate: {
+      type:      'Enum[yes, skip, fail]',
+      desc:      'Use nmcli connection migrate if connection needs to be migrated from network-scripts config',
+      behaviour: :parameter,
+      default:   'fail',
+    },
+
+    reapply: {
+      type:      'Boolean',
+      desc:      'Use nmcli connection reapply instead of down/up to apply changes',
+      behaviour: :parameter,
+      default:   true,
+    },
+
+    # ... more attributes?
   }
 )

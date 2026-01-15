@@ -62,6 +62,9 @@
 # @param service_dispatcher_enable
 #   Whether to enable the NetworkManager-dispatcher service at boot.
 #
+# @param connections
+#   Hash of network connections to manage
+#
 class networkmanager (
   Boolean $manage_nm_config = false,
   Boolean $manage_nm_package = true,
@@ -79,17 +82,21 @@ class networkmanager (
 
   String[1] $service_name = 'NetworkManager',
   String[1] $service_ensure = 'running',
-  String[1] $service_enable = true,
+  Boolean   $service_enable = true,
 
   String[1] $service_wait_online_name = "${service_name}-wait-online.service",
   String[1] $service_wait_online_ensure = 'running',
-  String[1] $service_wait_online_enable = true,
+  Boolean   $service_wait_online_enable = true,
 
   String[1] $service_dispatcher_name = "${service_name}-dispatcher.service",
   String[1] $service_dispatcher_ensure = 'stopped',
-  String[1] $service_dispatcher_enable = true,
+  Boolean   $service_dispatcher_enable = true,
+  
+  Hash  $connections = {},
 ) {
   include networkmanager::install
   include networkmanager::config
   include networkmanager::service
+  
+  create_resources('networkmanager_connection', $connections)
 }
